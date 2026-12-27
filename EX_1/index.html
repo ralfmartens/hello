@@ -1,1 +1,56 @@
-
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2457c5"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png"><title>Excel-Zelltest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px;display:grid;place-items:center;background:#f1f4fa;color:#172033;font-family:system-ui,sans-serif}
+main{width:min(100%,520px);padding:24px;border-radius:20px;background:white;box-shadow:0 12px 40px #18284a1a}
+h1{color:#2457c5}button,.file-label{display:inline-block;border:0;border-radius:10px;padding:12px 16px;background:#2457c5;color:white;font:inherit;cursor:pointer}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}.result{margin:18px 0;padding:14px;border-radius:12px;background:#eef3ff;overflow-wrap:anywhere}
+.value{font-size:1.2rem;font-weight:650}#status{min-height:1.5em;color:#46536b}.small{color:#667085;font-size:.9rem}
+</style></head><body><main>
+<h1>Excel-Zelltest</h1>
+<p>Wähle eine Excel-Datei aus. Die App zeigt den Inhalt von <b>C3</b> an und trägt anschließend <b>Hallo Ralf</b> in <b>D4</b> ein.</p>
+<label class="file-label" for="fileInput">Excel-Datei auswählen</label>
+<input id="fileInput" type="file" accept=".xlsx,.xls,.xlsm,.xlsb">
+<section class="result" aria-live="polite"><b>Inhalt von Zelle C3:</b><div id="c3Value" class="value">Noch keine Datei ausgewählt</div></section>
+<p id="status">Bitte wähle eine Excel-Datei aus.</p>
+<button id="saveButton" disabled>Geänderte Excel-Datei herunterladen</button>
+<p class="small">Die Originaldatei bleibt unverändert. Es wird eine geänderte Kopie erstellt.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+let workbook=null, originalName="Tabelle.xlsx";
+const fileInput=document.getElementById("fileInput"), c3Value=document.getElementById("c3Value");
+const status=document.getElementById("status"), saveButton=document.getElementById("saveButton");
+fileInput.addEventListener("change",async()=>{
+ const file=fileInput.files&&fileInput.files[0]; if(!file)return;
+ try{
+  if(typeof XLSX==="undefined")throw new Error("Excel-Bibliothek nicht geladen. Internetverbindung prüfen und Seite neu laden.");
+  workbook=XLSX.read(await file.arrayBuffer(),{type:"array"}); originalName=file.name;
+  if(!workbook.SheetNames.length)throw new Error("Die Datei enthält kein Tabellenblatt.");
+  const sheetName=workbook.SheetNames[0], sheet=workbook.Sheets[sheetName], cell=sheet["C3"];
+  const value=cell?(cell.w??cell.v??""):"";
+  c3Value.textContent=value===""?"(Zelle C3 ist leer)":String(value);
+  sheet["D4"]={t:"s",v:"Hallo Ralf"};
+  const range=XLSX.utils.decode_range(sheet["!ref"]||"A1");
+  if(range.e.r<3)range.e.r=3;if(range.e.c<3)range.e.c=3;
+  sheet["!ref"]=XLSX.utils.encode_range(range);
+  saveButton.disabled=false;
+  status.textContent=`Datei gelesen: ${file.name}. Tabellenblatt: ${sheetName}. D4 ist jetzt „Hallo Ralf“.`;
+ }catch(e){workbook=null;saveButton.disabled=true;c3Value.textContent="–";status.textContent="Fehler: "+e.message;}
+});
+saveButton.addEventListener("click",()=>{
+ if(!workbook)return;
+ try{
+  const output=XLSX.write(workbook,{bookType:"xlsx",type:"array"});
+  const blob=new Blob([output],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  const url=URL.createObjectURL(blob), link=document.createElement("a");
+  link.href=url;link.download=originalName.replace(/\.(xlsx|xls|xlsm|xlsb)$/i,"")+"_geaendert.xlsx";
+  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status.textContent="Die geänderte Excel-Datei wurde zum Herunterladen bereitgestellt.";
+ }catch(e){status.textContent="Fehler beim Erstellen der Datei: "+e.message;}
+});
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.log));
+</script></body></html>
