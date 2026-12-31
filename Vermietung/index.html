@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Belegungskalender</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { font-family: system-ui, sans-serif; }
+    main { width: 100%; min-height: 100vh; }
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100vh;
+      min-height: 700px;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <iframe
+      src="https://metallbau-martens.de/belegungskalender/oeffentlich/"
+      title="Öffentlicher Belegungskalender"
+      loading="eager"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </main>
+</body>
+</html>
