@@ -14,10 +14,10 @@ nav{display:flex;justify-content:space-between;gap:clamp(8px,2vw,22px);flex-wrap
 main section{padding:44px 0}.intro{padding-top:28px;padding-bottom:22px}.eyebrow{display:none}h1,h2{font-family:inherit;line-height:1.25;font-weight:650}h1{font-size:clamp(1.8rem,3.5vw,2.75rem);margin:.25em 0 .35em}h2{font-size:clamp(1.7rem,3vw,2.35rem);margin:0 0 22px}.lead{font-size:1.08rem;max-width:850px;color:#42565c}.intro p{max-width:900px}.feature{padding-top:0;padding-bottom:24px}.feature img{display:block;width:100%;max-height:660px;object-fit:cover;border-radius:8px}
 .soft{background:#fff}.amenities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px;padding-left:22px}.amenities li{padding-left:4px;line-height:1.42}.note{color:var(--muted);font-size:.92rem}.amenities + .note{color:#b3261e;font-weight:600}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.gallery button{padding:0;border:0;background:#ddd;cursor:zoom-in;border-radius:6px;overflow:hidden;aspect-ratio:4/3}.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.gallery button:hover img{transform:scale(1.045)}
-.price-grid{display:block}.price{padding:0 0 10px;border:0;background:transparent}.price strong{display:inline;font:inherit;font-weight:650;color:var(--ink)}.price p{display:inline;margin:0 0 0 12px}.price .note{display:block;margin:2px 0 0}.contact{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px;max-width:720px}.contact a{font-weight:650}.calendar-frame{width:100%;height:850px;border:0;display:block;background:white}.map{width:100%;max-width:850px;display:block;margin:20px auto 0;border-radius:8px}.map-link{display:block;text-align:center;margin-top:12px}
+.price-grid{display:block}.price{padding:0 0 10px;border:0;background:transparent}.price strong{display:inline;font:inherit;font-weight:650;color:var(--ink)}.price p{display:inline;margin:0 0 0 12px}.price .note{display:block;margin:2px 0 0}.contact{background:transparent;border:0;border-radius:0;padding:0;max-width:720px}.contact a{font-weight:650}.calendar-frame{width:100%;height:650px;border:0;display:block;background:#fff}.map{width:100%;max-width:850px;display:block;margin:20px auto 0;border-radius:8px}.map-link{display:block;text-align:center;margin-top:12px}
 footer{background:#777;color:#fff;padding:30px 0;text-align:center;font-size:.9rem}footer a{color:#fff;margin:0 12px}
 .lightbox{position:fixed;inset:0;background:rgba(8,17,20,.94);z-index:20;display:none;align-items:center;justify-content:center;padding:56px 70px}.lightbox.open{display:flex}.lightbox img{max-width:100%;max-height:100%;object-fit:contain}.lb-close,.lb-prev,.lb-next{position:absolute;border:0;background:rgba(255,255,255,.14);color:white;border-radius:50%;width:48px;height:48px;font-size:28px;cursor:pointer}.lb-close{right:22px;top:18px}.lb-prev{left:18px;top:50%;transform:translateY(-50%)}.lb-next{right:18px;top:50%;transform:translateY(-50%)}.lb-count{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#fff;font-size:.9rem}
-@media(max-width:760px){.wrap{width:min(100% - 28px,620px)}main section{padding:34px 0}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.amenities,.price-grid{grid-template-columns:1fr}.calendar-frame{height:850px}.brand img{max-height:160px}.lightbox{padding:54px 48px}.lb-prev{left:5px}.lb-next{right:5px}}
+@media(max-width:760px){.wrap{width:min(100% - 28px,620px)}main section{padding:34px 0}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.amenities,.price-grid{grid-template-columns:1fr}.calendar-frame{height:650px}.brand img{max-height:160px}.lightbox{padding:54px 48px}.lb-prev{left:5px}.lb-next{right:5px}}
 </style>
 </head>
 <body>
@@ -25,7 +25,7 @@ footer{background:#777;color:#fff;padding:30px 0;text-align:center;font-size:.9r
  <div class="wrap">
   <div class="brand"><img src="bilder/intro_strand_paar_kl.png" alt="Illustration mit Strandspaziergängern und Schriftzug Apartment Océano"></div>
   <nav aria-label="Hauptnavigation">
-   <a href="#ausstattung">Ausstattung</a><a href="#galerie">Galerie</a><a href="#preise">Preise</a><a href="#kontakt">Kontakt</a><a href="#belegung">Belegungsplan</a><a href="#lage">Lage</a>
+   <a href="#ausstattung">Ausstattung</a><a href="#galerie">Galerie</a><a href="#buchung">Buchung</a><a href="#belegung">Belegungsplan</a><a href="#lage">Lage</a>
   </nav>
  </div>
 </header>
@@ -74,11 +74,7 @@ footer{background:#777;color:#fff;padding:30px 0;text-align:center;font-size:.9r
   <button data-full="bilder/galerie/von_promenade2.JPG"><img loading="lazy" src="bilder/galerie/von_promenade2.JPG" alt="Blick vom Ort zur Promenade"></button>
   <button data-full="bilder/galerie/tazacorte_map.jpg"><img loading="lazy" src="bilder/galerie/tazacorte_map.jpg" alt="Karte von Tazacorte"></button>
  </div></div></section>
-<section class="soft" id="preise"><div class="wrap"><h2>Preise</h2>
- <div class="price-grid"><div class="price"><strong>49 € pro Nacht</strong><p>November bis März</p><p class="note">zuzüglich 49 € Endreinigung</p></div><div class="price"><strong>39 € pro Nacht</strong><p>April bis Oktober</p><p class="note">zuzüglich 49 € Endreinigung</p></div></div>
-
-</div></section>
-<section id="kontakt"><div class="wrap"><h2>Kontakt</h2><div class="contact"><p><strong>Ralf Martens</strong></p><p>Telefon: <a href="tel:+34669396684">0034 669 39 66 84</a></p><p>E-Mail: <a href="mailto:info@apartment-tazacorte.com">info@apartment-tazacorte.com</a></p><p class="note">Für Anfragen zur Verfügbarkeit und Buchung melde dich gerne direkt.</p></div></div></section>
+<section id="buchung"><div class="wrap"><h2>Buchung</h2><p><strong>70 € pro Nacht, zuzüglich 70 € Endreinigung</strong></p><p><strong>Ralf Martens</strong><br>Telefon: <a href="tel:+34669396684">0034 669 39 66 84</a><br>E-Mail: <a href="mailto:info@ralf-martens.de">info@ralf-martens.de</a></p><p class="note">Für Anfragen und Buchung melde dich gerne direkt.</p></div></section>
 <section id="belegung"><div class="wrap"><h2>Belegungsplan</h2><iframe class="calendar-frame" src="https://metallbau-martens.de/belegungskalender/oeffentlich/" title="Öffentlicher Belegungsplan des Apartment Océano" loading="lazy"></iframe></div></section>
 <section id="lage"><div class="wrap"><h2>Lage</h2><p>Das Apartment liegt in Puerto de Tazacorte, nur wenige Schritte von der Strandpromenade entfernt.</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Puerto+de+Tazacorte%2C+La+Palma" target="_blank" rel="noopener">Karte in Google Maps öffnen</a></div></section>
 </main>
