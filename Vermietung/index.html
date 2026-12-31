@@ -8,16 +8,16 @@
 <style>
 :root{--ink:#24343a;--muted:#777;--sea:#176b78;--sand:#fff;--line:#e4e0d8;--white:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;background:#fff}
-a{color:var(--sea)}.wrap{width:min(935px,calc(100% - 40px));margin:auto}
-header{background:#fff;padding:24px 0 18px}.brand{display:flex;align-items:center;justify-content:center;gap:24px}.brand img{width:min(100%,935px);height:auto;max-height:210px;object-fit:contain}
-nav{display:flex;justify-content:space-between;gap:clamp(8px,2vw,22px);flex-wrap:wrap;padding:16px 0 0}nav a{text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:400}nav a:hover{color:var(--sea)}
-main section{padding:68px 0}.intro{padding-top:58px}.eyebrow{display:none}h1,h2{font-family:inherit;line-height:1.25;font-weight:650}h1{font-size:clamp(2rem,4vw,3.35rem);margin:.35em 0 .45em}h2{font-size:clamp(1.7rem,3vw,2.35rem);margin:0 0 22px}.lead{font-size:1.08rem;max-width:850px;color:#42565c}.intro p{max-width:900px}.feature{padding-top:8px}.feature img{display:block;width:100%;max-height:660px;object-fit:cover;border-radius:8px}
-.soft{background:#fff}.amenities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px;padding-left:22px}.amenities li{padding-left:4px}.note{color:var(--muted);font-size:.92rem}
+a{color:var(--sea)}.wrap{width:min(935px,calc(100% - 40px));margin:auto}header .wrap{max-width:1028px}header nav{width:min(935px,calc(100% - 40px));margin:0 auto}
+header{background:#fff;padding:24px 0 18px}.brand{display:flex;align-items:center;justify-content:center;gap:24px}.brand img{width:min(100%,1028px);height:auto;max-height:230px;object-fit:contain}
+nav{display:flex;justify-content:space-between;gap:clamp(8px,2vw,22px);flex-wrap:wrap;padding:8px 0 0}nav a{text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:400}nav a:hover{color:var(--sea)}
+main section{padding:44px 0}.intro{padding-top:28px;padding-bottom:22px}.eyebrow{display:none}h1,h2{font-family:inherit;line-height:1.25;font-weight:650}h1{font-size:clamp(1.8rem,3.5vw,2.75rem);margin:.25em 0 .35em}h2{font-size:clamp(1.7rem,3vw,2.35rem);margin:0 0 22px}.lead{font-size:1.08rem;max-width:850px;color:#42565c}.intro p{max-width:900px}.feature{padding-top:0;padding-bottom:24px}.feature img{display:block;width:100%;max-height:660px;object-fit:cover;border-radius:8px}
+.soft{background:#fff}.amenities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px;padding-left:22px}.amenities li{padding-left:4px;line-height:1.42}.note{color:var(--muted);font-size:.92rem}.amenities + .note{color:#b3261e;font-weight:600}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.gallery button{padding:0;border:0;background:#ddd;cursor:zoom-in;border-radius:6px;overflow:hidden;aspect-ratio:4/3}.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.gallery button:hover img{transform:scale(1.045)}
-.price-grid{display:block}.price{padding:0 0 10px;border:0;background:transparent}.price strong{display:inline;font:inherit;font-weight:650;color:var(--ink)}.price p{display:inline;margin:0 0 0 12px}.price .note{display:block;margin:2px 0 0}.contact{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px;max-width:720px}.contact a{font-weight:650}.calendar-frame{width:100%;height:1100px;border:0;display:block;background:white}.map{width:100%;max-width:850px;display:block;margin:20px auto 0;border-radius:8px}.map-link{display:block;text-align:center;margin-top:12px}
-footer{background:#fff;color:#777;padding:30px 0;text-align:center;font-size:.9rem}footer a{color:#777;margin:0 12px}
+.price-grid{display:block}.price{padding:0 0 10px;border:0;background:transparent}.price strong{display:inline;font:inherit;font-weight:650;color:var(--ink)}.price p{display:inline;margin:0 0 0 12px}.price .note{display:block;margin:2px 0 0}.contact{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px;max-width:720px}.contact a{font-weight:650}.calendar-frame{width:100%;height:850px;border:0;display:block;background:white}.map{width:100%;max-width:850px;display:block;margin:20px auto 0;border-radius:8px}.map-link{display:block;text-align:center;margin-top:12px}
+footer{background:#777;color:#fff;padding:30px 0;text-align:center;font-size:.9rem}footer a{color:#fff;margin:0 12px}
 .lightbox{position:fixed;inset:0;background:rgba(8,17,20,.94);z-index:20;display:none;align-items:center;justify-content:center;padding:56px 70px}.lightbox.open{display:flex}.lightbox img{max-width:100%;max-height:100%;object-fit:contain}.lb-close,.lb-prev,.lb-next{position:absolute;border:0;background:rgba(255,255,255,.14);color:white;border-radius:50%;width:48px;height:48px;font-size:28px;cursor:pointer}.lb-close{right:22px;top:18px}.lb-prev{left:18px;top:50%;transform:translateY(-50%)}.lb-next{right:18px;top:50%;transform:translateY(-50%)}.lb-count{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#fff;font-size:.9rem}
-@media(max-width:760px){.wrap{width:min(100% - 28px,620px)}main section{padding:48px 0}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.amenities,.price-grid{grid-template-columns:1fr}.calendar-frame{height:950px}.brand img{max-height:145px}.lightbox{padding:54px 48px}.lb-prev{left:5px}.lb-next{right:5px}}
+@media(max-width:760px){.wrap{width:min(100% - 28px,620px)}main section{padding:34px 0}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.amenities,.price-grid{grid-template-columns:1fr}.calendar-frame{height:850px}.brand img{max-height:160px}.lightbox{padding:54px 48px}.lb-prev{left:5px}.lb-next{right:5px}}
 </style>
 </head>
 <body>
@@ -25,7 +25,7 @@ footer{background:#fff;color:#777;padding:30px 0;text-align:center;font-size:.9r
  <div class="wrap">
   <div class="brand"><img src="bilder/intro_strand_paar_kl.png" alt="Illustration mit Strandspaziergängern und Schriftzug Apartment Océano"></div>
   <nav aria-label="Hauptnavigation">
-   <a href="#wohnung">Die Wohnung</a><a href="#ausstattung">Ausstattung</a><a href="#galerie">Galerie</a><a href="#preise">Preise</a><a href="#kontakt">Kontakt</a><a href="#belegung">Belegungsplan</a><a href="#lage">Lage</a>
+   <a href="#ausstattung">Ausstattung</a><a href="#galerie">Galerie</a><a href="#preise">Preise</a><a href="#kontakt">Kontakt</a><a href="#belegung">Belegungsplan</a><a href="#lage">Lage</a>
   </nav>
  </div>
 </header>
